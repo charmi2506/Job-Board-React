@@ -1,42 +1,39 @@
 # JobScout — React Job Discovery Platform
 
-JobScout is a responsive job discovery application built with React that helps users explore job opportunities, apply advanced filters, and bookmark interesting listings for later. It also provides a dedicated tracker to manage saved opportunities.
-
-The application combines interactive search, filtering, sorting, pagination, and persistent browser storage to deliver a streamlined job-browsing experience. Docker and Nginx support production deployment.
+JobScout is a responsive job discovery application built with React that helps users explore job opportunities, filter listings, and bookmark interesting positions for later. It also includes a dedicated tracker for managing saved opportunities.
 
 ## ✨ Features
 
-- **Job Discovery:** Browse a dataset containing 20 or more sample job listings.
-- **Instant Search:** Search job titles and company names using case-insensitive, debounced search.
-- **Advanced Filtering:** Filter opportunities by work arrangement, required skills, and salary range.
-- **Salary Sorting:** Sort job listings from highest to lowest salary.
-- **Pagination:** Navigate through job listings in groups of 10.
-- **Grid and List Views:** Switch between different job-listing layouts.
-- **Bookmark Jobs:** Save interesting opportunities using browser local storage.
+- **Job Discovery:** Browse a dataset of sample job listings.
+- **Instant Search:** Search job titles and company names with case-insensitive matching.
+- **Advanced Filtering:** Filter jobs by work arrangement, required skills, and salary range.
+- **Salary Sorting:** Sort opportunities from highest to lowest salary.
+- **Pagination:** Browse job listings in groups of 10.
+- **Grid and List Views:** Switch between different listing layouts.
+- **Bookmark Jobs:** Save opportunities using browser local storage.
 - **Saved Jobs Tracker:** View bookmarked opportunities on the `/tracker` route.
-- **Responsive UI:** Navigate the application across different screen sizes.
+- **Responsive UI:** Use the application across different screen sizes.
 - **Docker Deployment:** Build and serve the production application using Docker and Nginx.
 
 ## 🛠️ Tech Stack
 
 | Technology | Purpose |
 |---|---|
-| React | Building the user interface |
+| React | User interface |
 | Vite | Development server and build tooling |
 | React Router | Client-side navigation |
 | Zustand | Shared application state |
 | SWR | Data fetching and caching |
 | react-select | Multi-select skill filtering |
 | rc-slider | Salary range selection |
+| JavaScript | Application logic |
+| CSS | Styling and responsive layouts |
 | Docker | Containerized deployment |
 | Nginx | Production web server |
-| JavaScript and CSS | Application logic and styling |
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-
-Make sure you have the following installed:
 
 - Node.js 18 or later
 - npm
@@ -68,40 +65,38 @@ npm run dev
 
 Open the local URL displayed in your terminal. The default Vite address is usually:
 
-```text
-http://localhost:5173
-```
+`http://localhost:5173`
 
 ## 📖 How to Use
 
 ### Browse and search jobs
 
-Explore the available job listings on the main page. Use the search field to find positions by job title or company name.
+Explore job listings on the main page. Use the search field to find positions by job title or company name.
 
 ### Apply filters
 
-Refine the results using the available filtering controls:
+Refine the results using the available controls:
 
 - **Work Arrangement:** Filter by Remote, Hybrid, or Onsite.
-- **Skills:** Select multiple skills to find relevant opportunities.
-- **Salary Range:** Adjust the salary slider to narrow the results.
+- **Skills:** Select multiple skills to find matching opportunities.
+- **Salary Range:** Adjust the slider to narrow the salary interval.
 - **Sorting:** Arrange jobs by salary in descending order.
 
 Use the clear-filters control to restore the default filtering state.
 
 ### Change the layout
 
-Switch between grid and list views to choose how job listings are displayed. The selected layout is reflected in the `data-view-mode` attribute on the job-list container.
+Switch between grid and list views to choose how job listings are displayed. The selected layout is reflected by the `data-view-mode` attribute on the job-list container.
 
-### Bookmark opportunities
+### Bookmark jobs
 
-Use the bookmark control on a job card to save or remove a job from your saved list.
+Use the bookmark control on a job card to save or remove an opportunity.
 
-Bookmark information is stored in browser `localStorage` under the key `bookmarkedJobs`. The `data-bookmarked` attribute indicates whether an individual job is bookmarked.
+Bookmark information is stored in browser `localStorage` under the key `bookmarkedJobs`. The `data-bookmarked` attribute indicates whether a job is saved.
 
-### Manage saved jobs
+### Manage saved opportunities
 
-Navigate to `/tracker` to view your bookmarked job opportunities without browsing the entire job dataset again.
+Navigate to `/tracker` to view bookmarked job listings.
 
 ## ⚙️ Configuration
 
@@ -113,15 +108,15 @@ Example:
 VITE_API_BASE_URL=http://localhost:3000
 ```
 
-If environment configuration is required, create a local `.env` file and update the values according to your setup.
+If required, create a local `.env` file and update its values according to your environment.
 
-**Security note:** Vite environment variables prefixed with `VITE_` are exposed to client-side code. Never store private credentials, API secrets, or sensitive information in them.
+**Security note:** Environment variables prefixed with `VITE_` are exposed to client-side code. Never store private credentials or API secrets in them.
 
 ## 🐳 Production Deployment with Docker
 
 The application supports containerized deployment using Docker and Nginx.
 
-### Build and start the application
+### Build and start
 
 From the project root, run:
 
@@ -131,11 +126,9 @@ docker-compose up --build -d
 
 Open the application at:
 
-```text
-http://localhost:3000
-```
+`http://localhost:3000`
 
-The documented configuration maps host port `3000` to container port `80`.
+This address assumes the Docker configuration maps host port `3000` to container port `80`.
 
 ### Check container status
 
@@ -155,13 +148,12 @@ docker-compose logs -f
 docker-compose down
 ```
 
-The production container is configured with an HTTP health check that requests the application’s main page.
-
 ## 📁 Project Structure
 
 ```text
 Job-Board-React/
 ├── public/
+├── screenshots/
 ├── src/
 │   ├── data/
 │   │   └── mock-data.json
@@ -185,37 +177,33 @@ Job-Board-React/
 └── README.md
 ```
 
-*Note: This is an illustrative structure. Update it if your repository uses different filenames or directories.*
+*Note: The structure is illustrative. Adjust it to match the actual files in your repository.*
 
 ## 🧪 Testing Checklist
 
-Use this checklist to verify the application's functionality.
-
-- [ ] At least 20 job listings appear.
+- [ ] Job listings display correctly.
 - [ ] Grid and list views switch correctly.
-- [ ] Remote and Hybrid filters return matching jobs.
-- [ ] Selecting React and TypeScript filters jobs by the selected skills.
-- [ ] The salary slider filters results within the selected range.
-- [ ] Search finds job titles and company names without case sensitivity.
-- [ ] Salary sorting displays higher salaries first.
-- [ ] Pagination navigates between groups of 10 jobs.
-- [ ] Bookmarking updates local storage and the `data-bookmarked` attribute.
+- [ ] Work arrangement filters return matching jobs.
+- [ ] Multiple skill filters work as expected.
+- [ ] The salary slider filters results correctly.
+- [ ] Search matches job titles and company names.
+- [ ] Salary sorting places higher salaries first.
+- [ ] Pagination navigates between result pages.
+- [ ] Bookmarking updates `localStorage`.
 - [ ] Clearing filters restores the default results.
 - [ ] The `/tracker` page displays bookmarked jobs.
-- [ ] The Docker container starts and passes its configured health check.
+- [ ] The Docker container starts successfully.
 
-Mark each item complete after testing the corresponding behavior.
+Mark items complete only after testing the corresponding behavior.
 
 ## 🔮 Future Improvements
 
-Potential enhancements include:
-
-- Integrating a live job listings API.
-- Adding detailed job pages and direct application links.
-- Supporting additional sorting options.
-- Expanding automated test coverage.
-- Introducing user accounts and cloud-synchronized bookmarks.
-- Improving accessibility and advanced filtering capabilities.
+- Integrate a live job listings API.
+- Add detailed job pages and application links.
+- Introduce additional sorting options.
+- Expand automated test coverage.
+- Add user accounts and cloud-synchronized bookmarks.
+- Improve accessibility and filtering capabilities.
 
 ## 👩‍💻 Author
 
@@ -226,4 +214,4 @@ Potential enhancements include:
 
 ---
 
-*Built with React to explore modern frontend development, interactive filtering, and job discovery workflows.*
+*Built with React to explore frontend development, interactive filtering, and job discovery workflows.*
